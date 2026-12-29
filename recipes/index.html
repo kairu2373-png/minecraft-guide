@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>MODレシピ帳</title>
+<meta name="claude:search" content="Minecraft統合版で使う、メカニズム、AE2、ビルドクラフト、黄昏の森、抜刀剣のレシピをまとめた図鑑。スマホで品を探して押すと、作業台や機械の並べ方、必要な数、機械の使い方、使い道が絵つきで出る。分け方はゲームの持ち物欄と同じ。JEIやNEIのようなレシピ検索。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f5e8,#10211f);--ink:light-dark(#18302b,#e4eedd);--soft:light-dark(#4a6058,#a9bdb0);--deep:#163f45;--slot:light-dark(#d9e2cd,#1d3632);--hi:light-dark(#fff,#33544d);--lo:light-dark(#a3b295,#081412);--rule:light-dark(#c9d5bb,#294641);--acc:light-dark(#a8323f,#ff9b8f);--band:light-dark(#dde8cd,#183330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;padding-bottom:76px;overflow-wrap:anywhere;line-break:strict}
+h1,h2{font-family:DotGothic16,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;line-height:1.25;margin:0;word-break:auto-phrase}
+h1{font-size:28px}h2{font-size:22px;margin:30px 0 12px}p{margin:0 0 10px;max-width:42em}a{color:inherit}
+header{background:var(--deep);color:#f3f4e2}.in{max-width:960px;margin:0 auto;padding:16px}
+.tt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.tt a{font-size:14px;min-height:44px;display:flex;align-items:center;flex:none}
+#q{width:100%;height:48px;font:inherit;padding:0 14px;border:0;border-radius:0;background:#f3f4e2;color:#163f45;appearance:none}#q::placeholder{color:#55706c}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:4px}.toc a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;padding:8px 14px 8px 10px;text-decoration:none;font-weight:700;line-height:1.35;background:var(--slot);box-shadow:inset 2px 2px var(--hi),inset -2px -2px var(--lo);word-break:auto-phrase}.toc small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.toc em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.src2{color:var(--soft);font-size:14px;margin:6px 0 14px}main>h1{margin-top:4px}main>.back+h1{margin:0 0 12px}main>.back+h1+.src2{margin-top:-8px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.pn a{min-height:56px;padding:8px 14px;background:var(--band);text-decoration:none;line-height:1.35}.pn a:last-child{text-align:right}.pn small{display:block;font-size:13px;color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:4px}.list a{display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 4px 8px;text-decoration:none;text-align:center;font-size:13px;line-height:1.35;background:var(--slot);box-shadow:inset 2px 2px var(--hi),inset -2px -2px var(--lo);word-break:auto-phrase}.list small,.n small{font-size:13px;color:var(--soft)}
+.ic{--s:40px;flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);background:url(icons.webp) no-repeat;background-size:calc(var(--s)*32) auto;background-position:calc(var(--s)*-1*var(--x)) calc(var(--s)*-1*var(--y));font-size:13px;line-height:1.15;text-align:center;overflow:hidden}.ic.t{background:none}
+.sm{--s:28px}.sm.t{font-size:0}.lg{--s:56px}
+.head{display:flex;gap:14px;align-items:center;padding:6px 0 4px}.head small{color:var(--soft);font-size:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.note{white-space:pre-line;background:var(--band);padding:12px 14px;margin:12px 0 0}
+.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.r{background:var(--band);padding:12px 14px 14px}.at{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700;font-size:15px}
+.k{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.g{display:grid;grid-template-columns:repeat(3,52px);gap:3px}.g.i{grid-template-columns:52px}.g.m{grid-template-columns:repeat(2,52px)}.g.o{grid-template-columns:52px}.g.w{grid-template-columns:repeat(2,52px)}
+.s{position:relative;display:grid;place-items:center;width:52px;height:52px;background:var(--slot);box-shadow:inset 2px 2px var(--lo),inset -2px -2px var(--hi);text-decoration:none}
+.s b{position:absolute;right:3px;bottom:1px;font:700 14px/1.2 system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000}.s i{position:absolute;left:4px;top:1px;color:var(--acc);font:700 16px/1.2 system-ui,sans-serif}
+.arr{flex:none;width:26px;height:20px;background:var(--soft);clip-path:polygon(0 35%,55% 35%,55% 0,100% 50%,55% 100%,55% 65%,0 65%)}
+.n{list-style:none;margin:0;padding:0;font-size:15px}.n li{border-top:1px solid var(--rule)}.n li>a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:5px 0;text-decoration:none}.n em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--soft)}
+.n p{font-size:14px;margin:0 0 8px;padding-left:38px}.n p a{display:inline-block;padding:5px 0}.in2{font-size:14px;color:var(--soft);margin:10px 0 0}
+.res{font-weight:700}button{font:inherit;min-height:48px;padding:8px 20px;margin-top:14px;border:0;background:var(--deep);color:#f3f4e2;cursor:pointer}
+.src{font-size:14px;color:var(--soft);margin-top:28px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--deep);z-index:2}nav a{word-break:keep-all;display:grid;place-items:center;min-height:56px;color:#d5e0d0;text-decoration:none;font-size:14px;text-align:center;line-height:1.2}nav a[aria-current]{background:#f3f4e2;color:#163f45;font-weight:700}
+@media(max-width:380px){.g{grid-template-columns:repeat(3,46px)}.g.i,.g.o{grid-template-columns:46px}.g.m,.g.w{grid-template-columns:repeat(2,46px)}.s{width:46px;height:46px}.k{gap:7px}}
+</style></head><body>
+<header><div class="in"><div class="tt"><h1>MODレシピ帳</h1><a href="../">進め方ガイド</a></div>
+<input id="q" type="search" placeholder="品の名前で探す" aria-label="品の名前で探す" autocomplete="off" enterkeyhint="search"></div></header>
+<main class="in" id="v"><p>レシピを読み込んでいます。</p></main>
+<nav aria-label="MODを選ぶ"><a href="#mek" data-m="mek">メカニズム</a><a href="#ae2" data-m="ae2">AE2</a><a href="#bc" data-m="bc"><span>ビルド<wbr>クラフト</span></a><a href="#tf" data-m="tf">黄昏の森</a><a href="#sb" data-m="sb">抜刀剣</a></nav>
+<footer style="padding:24px 16px 40px;text-align:center;font-size:13px;opacity:.75">ファンが作った非公式のガイドです。画像と名前の権利は、Minecraft（Mojang）と、それぞれのMODの作者にあります。</footer><script>{
+const V=document.getElementById('v'),Q=document.getElementById('q'),NAV=[...document.querySelectorAll('nav a')];
+const CAT={"mek":["基礎のマシン","基本ファクトリー","発展ファクトリー","精鋭ファクトリー","究極ファクトリー","化学の機械","そのほかの加工機械","発電機と電気","接続（ケーブル・パイプ・チューブ）","タンクと収納","採掘・移動・そのほかの機械","大型設備（タンク・蒸発塔・ボイラー・タービン・バッテリー）","原子炉・核融合炉・SPS","QIO","アップグレードとインストーラー","モジュール","道具と特別な装備","金属の道具と武器","金属の防具","回路と部品","インゴットとナゲット","粉","鉱石の加工品（塊・欠片・結晶・汚れた粉）","核燃料とそのほかの素材","鉱石と金属ブロック"],"bc":["機械","エンジン","タンク","レーザーと加工台","輸送パイプ（アイテム用）","防水パイプ（液体用）","伝導パイプ（エネルギー用）","ゲートとワイヤー","パイプの部品（栓・レンズ・フィルター）","歯車とチップセット","道具と図面","原油と燃料","飾りブロック"],"ae2":["ネットワークの機械","電気と加工の機械","自動クラフト","端末とモニター","バスとパーツ","P2Pトンネル","ケーブル","ストレージセル","カード","プロセッサと金型","クリスタルと素材","道具と武器","鉱石と建材"],"tf":["素材","武器・防具","道具・魔法","仕掛け・置物","建材","木材"],"sb":["作る刀","落ちる刀","魂と素材","作刀台・精錬台と刀掛け台"]};
+const MOD={mek:'メカニズム',ae2:'AE2',bc:'ビルドクラフト',tf:'黄昏の森',sb:'抜刀剣','':'マイクラ'};
+const SRC={"mek":"アドオン 0.21.45 のデータから作りました。","ae2":"アドオン 0.4.27 のデータから作りました。","bc":"アドオン 0.4.29 のデータから作りました。","tf":"アドオン 0.8.6 のデータから作りました。","sb":"アドオン 0.2.10 のデータから作りました。"};
+let I=[],R=[],last='#mek',from='',more=[];
+const make=new Map,use=new Map,inAt=new Map,by=new Map,seen={};
+// I の1件: [名札, 名前, 絵の番号, MOD, 分類, 一覧に出すか, 同じ作り方の品, 説明, 並び順, 検索用の名前]
+// R の1件: [MOD, 作る場所, 形, 入れる物, できる物, 説明]
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt()+96)).replace(/[\s「」（）()・]/g,'');
+const RAW=/^(gas-|bcf-|power$|heat$|mj$)/,num=n=>(+n.toFixed(2)).toLocaleString('ja-JP'),amt=(i,n)=>RAW.test(I[i][0])?num(n):'×'+num(n);
+const short=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':num(n);
+const modOf=x=>MOD[x[3]||(/^(ae2|bc|tf|sb)-/.exec(x[0])||[])[1]||(/^mj$/.test(x[0])?'bc':'')||(/^(indus|gas)-|^(power|heat)$/.test(x[0])?'mek':'')];
+const ic=(i,c='')=>{const p=I[i][2];return p<0?`<span class="ic t ${c}">${esc(I[i][1].replace(/^(.*「)?([^」]+)」?.*$/,'$2').slice(0,6))}</span>`:`<span class="ic ${c}" style="--x:${p%32};--y:${p>>5}"></span>`};
+const to=i=>'#i-'+I[i][0];
+const slot=x=>{if(!x)return'<span class="s"></span>';const a=[].concat(x[0]),n=x[1];return`<a class="s" href="${to(a[0])}" aria-label="${esc(I[a[0]][1])}">${ic(a[0])}${n>1||RAW.test(I[a[0]][0])?`<b>${short(n)}</b>`:''}${a.length>1?'<i>*</i>':''}</a>`};
+const tile=(i,m)=>`<a href="${to(i)}">${ic(i)}<span>${esc(I[i][1])}</span>${m?`<small>${modOf(I[i])}</small>`:''}</a>`;
+const card=r=>{const[,at,k,inn,out,info]=r,need=new Map,grid=k==='g'||k==='s';
+ for(const x of inn)if(x){const q=x[0].join(),o=need.get(q);o?o[1]+=x[1]:need.set(q,[x[0],x[1]])}
+ const pick=grid||k==='i'?inn:inn.filter(Boolean),cls=grid?'':k==='i'?'i':pick.length>1?'m':'o';
+ return`<article class="r"><a class="at" href="${to(at)}">${ic(at,'sm')}<span>${esc(I[at][1])}</span></a><div class="k"><div class="g ${cls}">${pick.map(slot).join('')||slot()}</div><span class="arr"></span><div class="g ${out.length>1?'w':'o'}">${out.map(slot).join('')||slot()}</div></div><ul class="n">${[...need.values()].map(([a,n])=>`<li><a href="${to(a[0])}">${ic(a[0],'sm')}<span>${esc(I[a[0]][1])}${a.length>1?' <small>など</small>':''}</span><em>${amt(a[0],n)}</em></a>${a.length>1?`<p>* はどれでも：${a.slice(0,8).map(b=>`<a href="${to(b)}">${esc(I[b][1])}</a>`).join('、')}${a.length>8?`、ほか${a.length-8}種類`:''}</p>`:''}</li>`).join('')}${out.map(x=>`<li class="res"><a href="${to(x[0])}">${ic(x[0],'sm')}<span>${esc(I[x[0]][1])}${x[2]&&x[2]<1?`（${+(x[2]*100).toFixed(1)}%）`:''}</span><em>${amt(x[0],x[1])}</em></a></li>`).join('')}</ul>${info?`<p class="in2">${esc(info)}</p>`:''}</article>`};
+// 多い物は少しずつ出す
+const part=(l,f,n,w)=>{const k=more.length;more.push([l,f,n]);return`<div class="${w}" data-k="${k}">${l.slice(0,n).map(x=>f(x)).join('')}</div>${l.length>n?`<button type="button" data-b="${k}">もっと見る（あと${l.length-n}）</button>`:''}`};
+V.addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const[l,f,n]=more[b.dataset.b],w=V.querySelector(`[data-k="${b.dataset.b}"]`),c=w.children.length;w.insertAdjacentHTML('beforeend',l.slice(c,c+n*2).map(x=>f(x)).join(''));const r=l.length-w.children.length;if(r>0)b.textContent=`もっと見る（あと${r}）`;else b.remove()});
+const inCat=(m,c)=>I.map((x,i)=>i).filter(i=>I[i][5]&&I[i][3]===m&&I[i][4]===c).sort((a,b)=>I[a][8]-I[b][8]);
+const cut=n=>{const k=n.indexOf('（');return k<0?[n,'']:[n.slice(0,k),n.slice(k+1,-1)]};
+// 目次
+const toc=m=>{V.innerHTML=`<h1>${MOD[m]}</h1><p class="src2">${SRC[m]}</p><div class="toc">${CAT[m].map((n,c)=>{const l=inCat(m,c),[a,b]=cut(n);return l.length?`<a href="#${m}-${c}">${ic(l[0])}<span>${a}${b?`<small>${b}</small>`:''}</span><em>${l.length}</em></a>`:''}).join('')}</div>`};
+const list=(m,c)=>{const l=inCat(m,c),step=(d,w)=>{let k=c+d;while(CAT[m][k]&&!inCat(m,k).length)k+=d;return CAT[m][k]?`<a href="#${m}-${k}"><small>${w}</small>${cut(CAT[m][k])[0]}</a>`:'<span></span>'},[a,b]=cut(CAT[m][c]);
+ V.innerHTML=`<a class="back" href="#${m}">← ${MOD[m]}の目次</a><h1>${a}</h1>${b?`<p class="src2">${b}</p>`:''}<div class="list">${l.map(i=>tile(i)).join('')}</div><div class="pn">${step(-1,'前')}${step(1,'次')}</div>`};
+const back=()=>{const m=/^#(\w+)-(\d+)$/.exec(last);return m?cut(CAT[m[1]][+m[2]])[0]:(MOD[last.slice(1)]||'')+'の目次'};
+const item=i=>{const x=I[i],j=x[6]>=0?x[6]:i,mk=[...new Set([...(make.get(i)||[]),...(make.get(j)||[])])],at=inAt.get(i)||[];
+ const us=[...new Set([...(use.get(i)||[]),...(use.get(j)||[])].flatMap(r=>r[4].length?r[4].map(o=>o[0]):[r[1]]))].filter(o=>o!==i);
+ V.innerHTML=`<a class="back" href="${last}">← ${back()}</a><div class="head">${ic(i,'lg')}<div><h1>${esc(x[1])}</h1><small>${modOf(x)}</small></div></div>${x[7]?`<p class="note">${esc(x[7])}</p>`:''}`+
+ (mk.length?`<h2>作り方</h2>${j!==i?`<p>${esc(I[j][1])}の作り方で、色の材料だけをこの色にかえます。</p>`:''}${part(mk,card,6,'rs')}`:x[7]||at.length?'':'<h2>作り方</h2><p>ここに載っているレシピはありません。採掘や敵、宝箱、マイクラのふつうのレシピで手に入れます。</p>')+
+ (at.length?`<h2>ここで作れる物</h2>${part(at,card,12,'rs')}`:'')+(us.length?`<h2>使い道</h2>${part(us,o=>tile(o),30,'list')}`:'')};
+const find=s=>{const w=s.trim().split(/\s+/).map(norm).filter(Boolean),l=[];if(!w.length)return go();I.forEach((x,i)=>{if(w.every(t=>x[9].includes(t)))l.push(i)});
+ l.sort((a,b)=>(I[b][5]-I[a][5])||(I[b][9].startsWith(w[0])-I[a][9].startsWith(w[0]))||I[a][9].length-I[b][9].length);
+ V.innerHTML=l.length?`<p>${l.length}件</p>${part(l,i=>tile(i,1),60,'list')}`:'<p>見つかりません。短い言葉にすると見つかりやすくなります。ひらがなでも探せます。</p>'};
+const go=()=>{more=[];let h='';try{h=decodeURIComponent(location.hash)}catch{}
+ const m=/^#(mek|ae2|bc|tf|sb)(?:-(\d+))?$/.exec(h),i=h.startsWith('#i-')?by.get(h.slice(3)):undefined;let mod='';
+ if(i!==undefined){const x=I[i];if(!from&&x[5])last='#'+x[3]+'-'+x[4];item(i);scrollTo(0,0)}else{let a=m&&m[1],c=m&&m[2]?+m[2]:-1;if(!a){try{[a,c]=JSON.parse(localStorage.getItem('mod-recipe-at'))}catch{}if(!CAT[a])[a,c]=['mek',-1]}
+  if(!CAT[a][c])c=-1;if(c<0)toc(a);else list(a,c);mod=a;h=last='#'+a+(c<0?'':'-'+c);try{localStorage.setItem('mod-recipe-at',JSON.stringify([a,c]))}catch{}scrollTo(0,/^#(i-|\w+-\d)/.test(from)&&seen[h]||0)}
+ from=h;NAV.forEach(a=>a.dataset.m===mod?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+Q.addEventListener('input',()=>{if(!I.length)return;more=[];if(Q.value.trim()){find(Q.value);scrollTo(0,0)}else go()});
+Q.addEventListener('keydown',e=>{if(e.key==='Enter')Q.blur()});
+addEventListener('hashchange',()=>{Q.value='';go()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!I.length)return;if(from.startsWith('#')&&!from.startsWith('#i-')&&!Q.value.trim())seen[from]=scrollY;if(a.hash===location.hash){e.preventDefault();Q.value='';go()}});
+const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r.json()};
+Promise.all([get('items.json'),get('recipes.json')]).then(([a,b])=>{I=a;R=b;I.forEach((x,i)=>{x[9]=norm(x[1]);by.set(x[0],i)});
+ const put=(m,k,r)=>{const l=m.get(k);l?l.includes(r)||l.push(r):m.set(k,[r])};
+ for(const r of R){for(const x of r[3])if(x)for(const k of x[0])put(use,k,r);for(const x of r[4])put(make,x[0],r);put(inAt,r[1],r)}
+ inAt.delete(by.get('mc-crafting-table'));go();if(Q.value.trim())find(Q.value)}).catch(()=>{V.innerHTML='<p>レシピを読み込めませんでした。通信できる所で、もう一度開いてください。</p>'});
+}</script></body></html>
