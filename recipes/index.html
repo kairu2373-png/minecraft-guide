@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>MODレシピ帳</title>
-<meta name="claude:search" content="Minecraft統合版で使う、メカニズム、AE2、ビルドクラフト、黄昏の森、抜刀剣のレシピをまとめた図鑑。スマホで品を探して押すと、作業台や機械の並べ方、必要な数、機械の使い方、使い道が絵つきで出る。分け方はゲームの持ち物欄と同じ。JEIやNEIのようなレシピ検索。">
+<meta name="claude:search" content="Minecraft統合版で使う、メカニズム、AE2、ビルドクラフト、黄昏の森、抜刀剣、ティンカーズのレシピをまとめた図鑑。スマホで品を探して押すと、作業台や機械の並べ方、必要な数、機械の使い方、使い道が絵つきで出る。分け方はゲームの持ち物欄と同じ。JEIやNEIのようなレシピ検索。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
@@ -33,27 +33,27 @@ header{background:var(--deep);color:#f3f4e2}.in{max-width:960px;margin:0 auto;pa
 .n p{font-size:14px;margin:0 0 8px;padding-left:38px}.n p a{display:inline-block;padding:5px 0}.in2{font-size:14px;color:var(--soft);margin:10px 0 0}
 .res{font-weight:700}button{font:inherit;min-height:48px;padding:8px 20px;margin-top:14px;border:0;background:var(--deep);color:#f3f4e2;cursor:pointer}
 .src{font-size:14px;color:var(--soft);margin-top:28px}
-nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--deep);z-index:2}nav a{word-break:keep-all;display:grid;place-items:center;min-height:56px;color:#d5e0d0;text-decoration:none;font-size:14px;text-align:center;line-height:1.2}nav a[aria-current]{background:#f3f4e2;color:#163f45;font-weight:700}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--deep);z-index:2}nav a{word-break:keep-all;display:grid;place-items:center;min-height:56px;color:#d5e0d0;text-decoration:none;font-size:14px;text-align:center;line-height:1.2}nav a[aria-current]{background:#f3f4e2;color:#163f45;font-weight:700}
 @media(max-width:380px){.g{grid-template-columns:repeat(3,46px)}.g.i,.g.o{grid-template-columns:46px}.g.m,.g.w{grid-template-columns:repeat(2,46px)}.s{width:46px;height:46px}.k{gap:7px}}
 </style></head><body>
 <header><div class="in"><div class="tt"><h1>MODレシピ帳</h1><a href="../">進め方ガイド</a></div>
 <input id="q" type="search" placeholder="品の名前で探す" aria-label="品の名前で探す" autocomplete="off" enterkeyhint="search"></div></header>
 <main class="in" id="v"><p>レシピを読み込んでいます。</p></main>
-<nav aria-label="MODを選ぶ"><a href="#mek" data-m="mek">メカニズム</a><a href="#ae2" data-m="ae2">AE2</a><a href="#bc" data-m="bc"><span>ビルド<wbr>クラフト</span></a><a href="#tf" data-m="tf">黄昏の森</a><a href="#sb" data-m="sb">抜刀剣</a></nav>
+<nav aria-label="MODを選ぶ"><a href="#mek" data-m="mek"><span>メカ<wbr>ニズム</span></a><a href="#ae2" data-m="ae2"><span>AE2</span></a><a href="#bc" data-m="bc"><span>ビルド<wbr>クラフト</span></a><a href="#tf" data-m="tf"><span>黄昏<wbr>の森</span></a><a href="#sb" data-m="sb"><span>抜刀剣</span></a><a href="#tic" data-m="tic"><span>ティン<wbr>カーズ</span></a></nav>
 <footer style="padding:24px 16px 40px;text-align:center;font-size:13px;opacity:.75">ファンが作った非公式のガイドです。画像と名前の権利は、Minecraft（Mojang）と、それぞれのMODの作者にあります。</footer><script>{
 const V=document.getElementById('v'),Q=document.getElementById('q'),NAV=[...document.querySelectorAll('nav a')];
-const CAT={"mek":["基礎のマシン","基本ファクトリー","発展ファクトリー","精鋭ファクトリー","究極ファクトリー","化学の機械","そのほかの加工機械","発電機と電気","接続（ケーブル・パイプ・チューブ）","タンクと収納","採掘・移動・そのほかの機械","大型設備（タンク・蒸発塔・ボイラー・タービン・バッテリー）","原子炉・核融合炉・SPS","QIO","アップグレードとインストーラー","モジュール","道具と特別な装備","金属の道具と武器","金属の防具","回路と部品","インゴットとナゲット","粉","鉱石の加工品（塊・欠片・結晶・汚れた粉）","核燃料とそのほかの素材","鉱石と金属ブロック"],"bc":["機械","エンジン","タンク","レーザーと加工台","輸送パイプ（アイテム用）","防水パイプ（液体用）","伝導パイプ（エネルギー用）","ゲートとワイヤー","パイプの部品（栓・レンズ・フィルター）","歯車とチップセット","道具と図面","原油と燃料","飾りブロック"],"ae2":["ネットワークの機械","電気と加工の機械","自動クラフト","端末とモニター","バスとパーツ","P2Pトンネル","ケーブル","ストレージセル","カード","プロセッサと金型","クリスタルと素材","道具と武器","鉱石と建材"],"tf":["素材","武器・防具","道具・魔法","仕掛け・置物","建材","木材"],"sb":["作る刀","落ちる刀","魂と素材","作刀台・精錬台と刀掛け台"]};
-const MOD={mek:'メカニズム',ae2:'AE2',bc:'ビルドクラフト',tf:'黄昏の森',sb:'抜刀剣','':'マイクラ'};
-const SRC={"mek":"アドオン 0.21.45 のデータから作りました。","ae2":"アドオン 0.4.27 のデータから作りました。","bc":"アドオン 0.4.29 のデータから作りました。","tf":"アドオン 0.8.6 のデータから作りました。","sb":"アドオン 0.2.10 のデータから作りました。"};
+const CAT={"mek":["基礎のマシン","基本ファクトリー","発展ファクトリー","精鋭ファクトリー","究極ファクトリー","化学の機械","そのほかの加工機械","発電機と電気","接続（ケーブル・パイプ・チューブ）","タンクと収納","採掘・移動・そのほかの機械","大型設備（タンク・蒸発塔・ボイラー・タービン・バッテリー）","原子炉・核融合炉・SPS","QIO","アップグレードとインストーラー","モジュール","道具と特別な装備","金属の道具と武器","金属の防具","回路と部品","インゴットとナゲット","粉","鉱石の加工品（塊・欠片・結晶・汚れた粉）","核燃料とそのほかの素材","鉱石と金属ブロック"],"bc":["機械","エンジン","タンク","レーザーと加工台","輸送パイプ（アイテム用）","防水パイプ（液体用）","伝導パイプ（エネルギー用）","ゲートとワイヤー","パイプの部品（栓・レンズ・フィルター）","歯車とチップセット","道具と図面","原油と燃料","飾りブロック"],"ae2":["ネットワークの機械","電気と加工の機械","自動クラフト","端末とモニター","バスとパーツ","P2Pトンネル","ケーブル","ストレージセル","カード","プロセッサと金型","クリスタルと素材","道具と武器","鉱石と建材"],"tf":["素材","武器・防具","道具・魔法","仕掛け・置物","建材","木材"],"sb":["作る刀","落ちる刀","魂と素材","作刀台・精錬台と刀掛け台"],"tic":["道具作りの台とチェスト（作業台・金床）","乾式製錬炉と鋳造（焼成石）","鋳造炉（焦熱石）","鋳造の型（金型・砂型）","液体","金属と鉱石","道具の部品","道具と武器","弓と飛び道具","防具と盾","強化（道具や防具に付ける力）","強化の材料","改造クリスタル","スライムの物"]};
+const MOD={mek:'メカニズム',ae2:'AE2',bc:'ビルドクラフト',tf:'黄昏の森',sb:'抜刀剣',tic:'ティンカーズ','':'マイクラ'};
+const SRC={"mek":"アドオン 0.21.45 のデータから作りました。","ae2":"アドオン 0.4.27 のデータから作りました。","bc":"アドオン 0.4.29 のデータから作りました。","tf":"アドオン 0.8.6 のデータから作りました。","sb":"アドオン 0.2.10 のデータから作りました。","tic":"アドオン 0.8.4 のデータから作りました。素材ちがいの部品や道具は、1つにまとめています。"};
 let I=[],R=[],last='#mek',from='',more=[];
 const make=new Map,use=new Map,inAt=new Map,by=new Map,seen={};
 // I の1件: [名札, 名前, 絵の番号, MOD, 分類, 一覧に出すか, 同じ作り方の品, 説明, 並び順, 検索用の名前]
 // R の1件: [MOD, 作る場所, 形, 入れる物, できる物, 説明]
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt()+96)).replace(/[\s「」（）()・]/g,'');
-const RAW=/^(gas-|bcf-|power$|heat$|mj$)/,num=n=>(+n.toFixed(2)).toLocaleString('ja-JP'),amt=(i,n)=>RAW.test(I[i][0])?num(n):'×'+num(n);
+const RAW=/^(gas-|bcf-|tif-|power$|heat$|mj$)/,num=n=>(+n.toFixed(2)).toLocaleString('ja-JP'),amt=(i,n)=>RAW.test(I[i][0])?num(n):'×'+num(n);
 const short=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':num(n);
-const modOf=x=>MOD[x[3]||(/^(ae2|bc|tf|sb)-/.exec(x[0])||[])[1]||(/^mj$/.test(x[0])?'bc':'')||(/^(indus|gas)-|^(power|heat)$/.test(x[0])?'mek':'')];
+const modOf=x=>MOD[x[3]||(/^(ae2|bc|tf|sb|tic)-/.exec(x[0])||[])[1]||(/^mj$/.test(x[0])?'bc':'')||(/^(indus|gas)-|^(power|heat)$/.test(x[0])?'mek':'')];
 const ic=(i,c='')=>{const p=I[i][2];return p<0?`<span class="ic t ${c}">${esc(I[i][1].replace(/^(.*「)?([^」]+)」?.*$/,'$2').slice(0,6))}</span>`:`<span class="ic ${c}" style="--x:${p%32};--y:${p>>5}"></span>`};
 const to=i=>'#i-'+I[i][0];
 const slot=x=>{if(!x)return'<span class="s"></span>';const a=[].concat(x[0]),n=x[1];return`<a class="s" href="${to(a[0])}" aria-label="${esc(I[a[0]][1])}">${ic(a[0])}${n>1||RAW.test(I[a[0]][0])?`<b>${short(n)}</b>`:''}${a.length>1?'<i>*</i>':''}</a>`};
@@ -81,7 +81,7 @@ const find=s=>{const w=s.trim().split(/\s+/).map(norm).filter(Boolean),l=[];if(!
  l.sort((a,b)=>(I[b][5]-I[a][5])||(I[b][9].startsWith(w[0])-I[a][9].startsWith(w[0]))||I[a][9].length-I[b][9].length);
  V.innerHTML=l.length?`<p>${l.length}件</p>${part(l,i=>tile(i,1),60,'list')}`:'<p>見つかりません。短い言葉にすると見つかりやすくなります。ひらがなでも探せます。</p>'};
 const go=()=>{more=[];let h='';try{h=decodeURIComponent(location.hash)}catch{}
- const m=/^#(mek|ae2|bc|tf|sb)(?:-(\d+))?$/.exec(h),i=h.startsWith('#i-')?by.get(h.slice(3)):undefined;let mod='';
+ const m=/^#(mek|ae2|bc|tf|sb|tic)(?:-(\d+))?$/.exec(h),i=h.startsWith('#i-')?by.get(h.slice(3)):undefined;let mod='';
  if(i!==undefined){const x=I[i];if(!from&&x[5])last='#'+x[3]+'-'+x[4];item(i);scrollTo(0,0)}else{let a=m&&m[1],c=m&&m[2]?+m[2]:-1;if(!a){try{[a,c]=JSON.parse(localStorage.getItem('mod-recipe-at'))}catch{}if(!CAT[a])[a,c]=['mek',-1]}
   if(!CAT[a][c])c=-1;if(c<0)toc(a);else list(a,c);mod=a;h=last='#'+a+(c<0?'':'-'+c);try{localStorage.setItem('mod-recipe-at',JSON.stringify([a,c]))}catch{}scrollTo(0,/^#(i-|\w+-\d)/.test(from)&&seen[h]||0)}
  from=h;NAV.forEach(a=>a.dataset.m===mod?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};

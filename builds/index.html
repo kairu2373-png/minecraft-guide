@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <title>MOD立体図</title>
-<meta name="claude:search" content="マインクラフト統合版アドオン（メカニズム、AE2、ビルドクラフト、黄昏の森）の設備を、実際のブロックで組んで回して見られる立体図集。自動ライン、発電炉、MEネットワーク、クァーリー、軽質燃料（金オイル）の精製設備などを、置く順番どおりに1段ずつ表示する。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="マインクラフト統合版アドオン（メカニズム、AE2、ビルドクラフト、黄昏の森、ティンカーズ）の設備を、実際のブロックで組んで回して見られる立体図集。自動ライン、発電炉、MEネットワーク、クァーリー、軽質燃料（金オイル）の精製設備、ティンカーズの溶融器と乾式製錬炉などを、置く順番どおりに1段ずつ表示する。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f1f5e8,#10211f);--ink:light-dark(#18302b,#e4eedd);--soft:light-dark(#4a6058,#a9bdb0);--deep:#163f45;--slot:light-dark(#d9e2cd,#1d3632);--hi:light-dark(#fff,#33544d);--lo:light-dark(#a3b295,#081412);--rule:light-dark(#c9d5bb,#294641);--acc:light-dark(#a8323f,#ff9b8f);--band:light-dark(#dde8cd,#183330);--stage:light-dark(#c3d3c0,#2b4a46);--on:light-dark(#163f45,#e4eedd);--onink:light-dark(#fff,#10211f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;padding-bottom:56px;overflow-wrap:anywhere;line-break:strict}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom));overflow-wrap:anywhere;line-break:strict}
 h1,h2,h3{font-family:DotGothic16,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;line-height:1.25;text-wrap:balance;word-break:auto-phrase;margin:0}
 h1{font-size:clamp(32px,9vw,50px)}h2{font-size:26px;margin-bottom:14px}h3{font-size:18px}p{margin:0;max-width:42em}a{color:inherit}
 button{font:inherit;color:inherit;border:0;background:var(--slot);box-shadow:inset 2px 2px var(--hi),inset -2px -2px var(--lo);min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,8 @@ button:active{box-shadow:inset 2px 2px var(--lo),inset -2px -2px var(--hi)}butto
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .in{max-width:1080px;margin:0 auto;padding:28px 16px}
 header{background:var(--deep);color:#f3f4e2}header .in{padding:30px 16px 26px}header p{margin-top:10px}header a{display:inline-block;margin:14px 18px 0 0;min-height:44px;line-height:44px}
-section.m{padding-bottom:36px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:18px 12px}@media(min-width:620px){.gr{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 16px}}@media(max-width:619px){.cd p{display:none}.cd h3{font-size:16px}}
+#ms{position:fixed;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}#ms a{word-break:keep-all;display:grid;place-items:center;min-height:56px;color:#d5e0d0;text-decoration:none;font-size:14px;text-align:center;line-height:1.2}#ms a[aria-current]{background:#f3f4e2;color:#163f45;font-weight:700}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:18px 12px}@media(min-width:620px){.gr{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 16px}}@media(max-width:619px){.cd p{display:none}.cd h3{font-size:16px}}
 .cd{display:grid;grid-template-rows:auto auto 1fr;text-decoration:none;gap:6px}.cd .th{background-color:var(--stage)}.cd:hover h3{text-decoration:underline}.cd p{font-size:14px;color:var(--soft);line-height:1.55}
 .th{display:block;aspect-ratio:3/2;background-image:url(thumbs.webp);background-repeat:no-repeat;background-size:500% auto}
 .sc{max-width:1080px;margin:0 auto}.top{padding:10px 16px 12px}.top nav{display:flex;justify-content:space-between;gap:12px}.top nav a{min-height:44px;line-height:44px;font-size:14px}.top h1{font-size:clamp(25px,6.8vw,36px);margin:2px 0 6px}.top p{color:var(--soft);font-size:15px;line-height:1.6}
@@ -39,19 +40,20 @@ section.m{padding-bottom:36px}.gr{display:grid;grid-template-columns:repeat(auto
 </head>
 <body>
 <main id="app"></main>
+<nav id="ms" aria-label="MODを選ぶ"><a href="#s-mek" data-m="mek"><span>メカ<wbr>ニズム</span></a><a href="#s-ae2" data-m="ae2"><span>AE2</span></a><a href="#s-bc" data-m="bc"><span>ビルド<wbr>クラフト</span></a><a href="#s-tf" data-m="tf"><span>黄昏<wbr>の森</span></a><a href="#s-tic" data-m="tic"><span>ティン<wbr>カーズ</span></a></nav>
 <noscript><p style="padding:16px">JavaScriptをオンにすると、立体図が表示されます。</p></noscript>
 <footer style="padding:24px 16px 40px;text-align:center;font-size:13px;opacity:.75">ファンが作った非公式のガイドです。画像と名前の権利は、Minecraft（Mojang）と、それぞれのMODの作者にあります。</footer><script>
 const GUIDE='../',REC='../recipes/';
-const MODS={mek:'メカニズム',ae2:'AE2',bc:'ビルドクラフト',tf:'黄昏の森'},$=(q,r=document)=>r.querySelector(q),app=$('#app'),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const MODS={mek:'メカニズム',ae2:'AE2',bc:'ビルドクラフト',tf:'黄昏の森',tic:'ティンカーズ'},$=(q,r=document)=>r.querySelector(q),app=$('#app'),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let D,img,V,cur;
 const thumb=(i,x='')=>`<span class="th" ${x} style="background-position:${i%5*25}% ${Math.floor(i/5)/Math.max(1,Math.ceil(D.scenes.length/5)-1)*100}%"></span>`;
 const load=Promise.all([fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=b;i.src='atlas.webp'})]).then(([d,i])=>{D=d;img=i;addEventListener('hashchange',route);route()}).catch(()=>{app.innerHTML='<p style="padding:24px 16px">立体図を読み込めませんでした。ページを開き直してください。</p>'});
 function route(){const id=location.hash.slice(1),i=D.scenes.findIndex(s=>s.id===id);V?.stop();V=undefined;if(i<0)list(id);else show(i)}
-function list(at){document.title='MOD立体図';
- app.innerHTML=`<header><div class="in"><h1>MOD立体図</h1><p>設備を、ゲームと同じブロックで組んであります。指で回して、置く順番どおりに1段ずつ見られます。</p><a href="${GUIDE}">進め方ガイド</a><a href="${REC}">レシピ帳</a></div></header>`+Object.entries(MODS).map(([m,n])=>`<section class="m in" id="s-${m}"><h2>${n}</h2><div class="gr">${D.scenes.map((s,i)=>s.mod===m?`<a class="cd" href="#${s.id}">${thumb(i)}<h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p></a>`:'').join('')}</div></section>`).join('');
- const e=at&&document.getElementById(at);e?e.scrollIntoView():scrollTo(0,0)}
-function show(i){const s=cur=D.scenes[i],n=s.steps.length;document.title=s.title+' - MOD立体図';let step=n+1;const cnt=s.names.map(()=>0);s.b.forEach(b=>{if(!b[6])cnt[b[5]]++});
- const HID=/パネル）|柱）|クァーリーの枠|^indus:|^草|^花$|^砂|^原油/,near=d=>{for(let k=i+d;D.scenes[k];k+=d)return D.scenes[k]},pv=near(-1),nx=near(1);
+const tab=m=>{for(const a of document.querySelectorAll('#ms a'))a.dataset.m===m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');try{localStorage.setItem('mod-build-at',m)}catch{}};
+function list(at){let m=at.startsWith('s-')?at.slice(2):'';if(!MODS[m])try{m=localStorage.getItem('mod-build-at')}catch{}if(!MODS[m])m='mek';const n=MODS[m];tab(m);document.title=n+' - MOD立体図';
+ app.innerHTML=`<header><div class="in"><h1>MOD立体図</h1><p>設備を、ゲームと同じブロックで組んであります。指で回して、置く順番どおりに1段ずつ見られます。</p><a href="${GUIDE}">進め方ガイド</a><a href="${REC}">レシピ帳</a></div></header><section class="in"><h2>${n}</h2><div class="gr">${D.scenes.map((s,i)=>s.mod===m?`<a class="cd" href="#${s.id}">${thumb(i)}<h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p></a>`:'').join('')}</div></section>`;scrollTo(0,0)}
+function show(i){const s=cur=D.scenes[i],n=s.steps.length;tab(s.mod);document.title=s.title+' - MOD立体図';let step=n+1;const cnt=s.names.map(()=>0);s.b.forEach(b=>{if(!b[6])cnt[b[5]]++});
+ const HID=/パネル）|柱）|クァーリーの枠|^indus:|^草|^花$|^砂|^原油/,near=d=>D.scenes[i+d]?.mod===s.mod?D.scenes[i+d]:undefined,pv=near(-1),nx=near(1);
  app.innerHTML=`<div class="sc"><div class="top"><nav><a href="#s-${s.mod}">一覧へもどる</a><a href="${GUIDE}#${s.guide[0]}">進め方ガイドの説明</a></nav><h1>${esc(s.title)}</h1><p>${esc(s.lead)}</p></div><div class="wk">
 <div class="st" tabindex="0" role="group" aria-label="${esc(s.title)}の立体図。横になぞると回ります。矢印キーでも回せます"><canvas aria-hidden="true"></canvas><div class="ls" aria-hidden="true"></div><div class="pk" role="status" hidden></div><div class="zm"><button data-z="1" aria-label="大きくする">＋</button><button data-z="-1" aria-label="小さくする">−</button></div></div>
 <div class="ct"><div class="cp"><button data-g="-1" aria-label="前の手順">◀</button><p aria-live="polite"></p><button data-g="1" aria-label="次の手順">▶</button></div><div class="sp" role="group" aria-label="組み立ての手順">${s.steps.map((_,k)=>`<button data-s="${k+1}" aria-label="手順${k+1}">${k+1}</button>`).join('')}<button data-s="${n+1}">完成</button></div>
@@ -80,7 +82,7 @@ function viewer(st,s){const cv=$('canvas',st),gl=cv.getContext('webgl',{antialia
  function build(){const at=new Map,op=[],bl=[],ln=[];const now=s.b.filter(b=>vis(b,K));for(const b of now)at.set(b[1]+','+b[2]+','+b[3],b);
   const add=(mi,x,y,z,nw,self)=>{const m=D.models[mi],q=m.q;for(let i=0,k=0;i<q.length;i+=14,k++){const c=[];for(let j=0;j<3;j++)c.push([q[i+j*3]/1600+.5,q[i+j*3+1]/1600,q[i+j*3+2]/1600+.5]);const[O,A,B]=c,C=A.map((v,j)=>v+B[j]-O[j]);
     if(self){let cut=false;for(let d=0;d<6;d++){const ax=d<2?1:d<4?2:0,v=d%2;if([O,A,B,C].every(p=>Math.abs(p[ax]-v)<.002)){const o=at.get((x+DR[d][0])+','+(y+DR[d][1])+','+(z+DR[d][2]));if(o){const f=D.models[o[0]].f;if(f===1||(o[0]===mi&&(m.f===2||q[i+13]===1)))cut=true}break}}if(cut)continue}
-    const e=A.map((v,j)=>v-O[j]),f=B.map((v,j)=>v-O[j]),n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],L=Math.hypot(...n)||1,fg=q[i+13],sc=fg>=2?1:0;
+    const e=A.map((v,j)=>v-O[j]),f=B.map((v,j)=>v-O[j]),n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],L=Math.hypot(...n)||1,fg=q[i+13],sc=fg===2?1:0;
     const ny=-n[1]/L,sh=fg>=2?1.08:Math.min(1,.8*Math.abs(n[2])/L+.64*Math.abs(n[0])/L+(ny>0?1:.52)*Math.abs(ny));
     const u0=q[i+9]/32,v0=q[i+10]/32,u1=q[i+11]/32,v1=q[i+12]/32,ep=.02,eu=Math.sign(u1-u0)*ep,ev=Math.sign(v1-v0)*ep;const mv=m.m?m.m.slice(k*9,k*9+9).map(v=>v/1600):0;
     const vt=(p,u,v,j)=>{const w=mv?(j<3?mv.slice(j*3,j*3+3):[0,1,2].map(a=>mv[3+a]+mv[6+a]-mv[a])):[0,0,0];return[x+p[0],y+p[1],z+p[2],...w,u,v,sh,nw?1:0,sc]};
